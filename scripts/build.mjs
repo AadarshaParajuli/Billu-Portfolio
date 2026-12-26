@@ -130,6 +130,88 @@ const pages = [
   ...posts.map((post) => 'blog/' + post.slug + '/index.html'),
   ...games.filter((game) => game.published).map((game) => 'games/' + game.id + '/play.html'),
 ]
+// Optional visitor analytics: the Google tag is loaded only after consent.
+const analyticsMarkup = `<script data-billu-analytics>
+(() => {
+  const id = 'G-LT47YVVH5P';
+  const key = 'billu:analytics-consent:v1';
+  const host = document.createElement('div');
+  host.id = 'billu-analytics-privacy';
+  const root = host.attachShadow({mode: 'open'});
+  const lifetime = 180 * 86400000;
+  let preference = null;
+  let started = false;
+  try {
+    const stored = JSON.parse(localStorage.getItem(key) || 'null');
+    if (stored && Date.now() - stored.time < lifetime &&
+        ['allow', 'deny'].includes(stored.choice)) preference = stored.choice;
+  } catch {}
+  window['ga-disable-' + id] = preference !== 'allow';
+  function start() {
+    if (started) return;
+    started = true;
+    window['ga-disable-' + id] = false;
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function(){ window.dataLayer.push(arguments); };
+    window.gtag('consent', 'default', {
+      analytics_storage: 'denied', ad_storage: 'denied',
+      ad_user_data: 'denied', ad_personalization: 'denied'
+    });
+    window.gtag('consent', 'update', {analytics_storage: 'granted'});
+    window.gtag('js', new Date());
+    const page = new URL(location.href);
+    for (const name of [...page.searchParams.keys()]) {
+      if (!['utm_source','utm_medium','utm_campaign','utm_content','utm_term','utm_id'].includes(name)) page.searchParams.delete(name);
+    }
+    page.hash = '';
+    let referrer = '';
+    try {
+      const ref = new URL(document.referrer);
+      referrer = ref.origin + ref.pathname;
+    } catch {}
+    window.gtag('config', id, {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      cookie_domain: 'none',
+      cookie_path: location.pathname.startsWith('/Billu-Portfolio/') ? '/Billu-Portfolio/' : '/',
+      cookie_expires: 7776000,
+      page_location: page.href, page_referrer: referrer
+    });
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(script);
+  }
+  function save(choice) {
+    const revoke = started && choice === 'deny';
+    preference = choice;
+    try { localStorage.setItem(key, JSON.stringify({choice, time: Date.now()})); } catch {}
+    if (choice === 'allow') start();
+    else {
+      window['ga-disable-' + id] = true;
+      if (revoke) {
+        window.gtag('consent', 'update', {analytics_storage: 'denied'});
+        for (const name of ['_ga', '_ga_' + id.slice(2)]) {
+          for (const path of ['/', '/Billu-Portfolio/']) {
+            document.cookie = name + '=; Max-Age=0; Path=' + path + '; SameSite=Lax; Secure';
+          }
+        }
+      }
+    }
+    render(false);
+    if (revoke) location.reload();
+  }
+  function render(open) {
+    root.innerHTML = '<style>:host{position:fixed;right:12px;bottom:12px;z-index:2147483000;font:14px/1.45 system-ui,sans-serif;color:#f2f1e7} .panel{box-sizing:border-box;width:min(340px,calc(100vw - 24px));padding:14px;background:#202419;border:1px solid #666d56;border-radius:12px;box-shadow:0 7px 24px #0004} p{margin:0 0 10px} a{color:inherit;text-decoration:underline} .actions{display:flex;gap:8px;flex-wrap:wrap} button{font:inherit;cursor:pointer;border:1px solid #9ca28b;border-radius:6px;padding:8px 12px;color:inherit;background:#303527} button:focus-visible,a:focus-visible{outline:2px solid #c8ff45;outline-offset:3px} .settings{font-size:12px;padding:5px 8px;opacity:.93}</style>' +
+      (open ? '<section class="panel" role="region" aria-label="Analytics privacy choices"><p>This site uses optional Google Analytics to understand visits and improve content. Analytics cookies are used only if you allow them. <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Learn more</a>.</p><div class="actions"><button type="button" data-choice="allow">Allow analytics</button><button type="button" data-choice="deny">Reject analytics</button></div></section>' : '<button class="settings" type="button" aria-label="Change analytics privacy choices">Privacy settings</button>');
+    if (open) {
+      root.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click', () => save(button.dataset.choice)));
+    } else root.querySelector('button').addEventListener('click', () => render(true));
+  }
+  document.body.append(host);
+  render(preference === null);
+  if (preference === 'allow') start();
+})();
+</script>`
 for (const page of pages) {
   const path = 'dist/' + page
   const html = readFileSync(path, 'utf8')
@@ -137,6 +219,7 @@ for (const page of pages) {
     const version = versions.get(posix.join(posix.dirname(page), url))
     return version ? attr + '?v=' + version : attr
   })
-  writeFileSync(path, versioned)
+  if (!versioned.includes('</body>')) throw Error('Missing body closing tag: ' + page)
+  writeFileSync(path, versioned.replace('</body>', analyticsMarkup + '\n</body>'))
 }
 console.log('Built personal site and arcade')
