@@ -32,4 +32,11 @@ export const priorities = [
     linkLabel: 'Visit BILLU ARCADE',
     href: './games/',
   },
+  {
+    id: 'consumer-electronics-research',
+    order: 5,
+    title: 'Consumer Electronics Research',
+    description:
+      'Currently exploring Nepal’s consumer electronics market and researching potential business opportunities.',
+  },
 ]
