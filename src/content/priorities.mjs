@@ -8,15 +8,22 @@ export const priorities = [
       'Exploring financial markets through independent research, with a focus on US equities, cryptocurrency, semiconductors, quantum computing, and emerging market trends. Developing a deeper understanding of market behavior, technological innovation, and long-term investment opportunities.',
   },
   {
-    id: 'branding-writing',
+    id: 'consumer-electronics-research',
     order: 2,
+    title: 'Consumer Electronics Research',
+    description:
+      'Currently exploring Nepal’s consumer electronics market and researching potential business opportunities.',
+  },
+  {
+    id: 'branding-writing',
+    order: 3,
     title: 'Personal Branding & Writing',
     description:
       'Developing my personal website and building a professional digital presence. Publishing original perspectives on finance, technology, entrepreneurship, and the ideas shaping our future.',
   },
   {
     id: 'learning-development',
-    order: 3,
+    order: 4,
     title: 'Continuous Learning & Personal Development',
     description:
       'Expanding my knowledge of investing, business strategy, leadership, and entrepreneurship through continuous learning and a structured reading journey.',
@@ -25,18 +32,11 @@ export const priorities = [
   },
   {
     id: 'game-development',
-    order: 4,
+    order: 5,
     title: 'Game Development & YouTube Playables',
     description:
       'Developing interactive browser-based games, including MOST WANTED, with the goal of publishing them on YouTube Playables. Exploring game mechanics, interactive experiences, and web-based technologies.',
     linkLabel: 'Visit BILLU ARCADE',
     href: './games/',
-  },
-  {
-    id: 'consumer-electronics-research',
-    order: 5,
-    title: 'Consumer Electronics Research',
-    description:
-      'Currently exploring Nepal’s consumer electronics market and researching potential business opportunities.',
   },
 ]
