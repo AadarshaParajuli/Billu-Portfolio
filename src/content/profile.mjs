@@ -2,13 +2,15 @@
 export const person = {
   name: 'Aadarsha Upadhayaya',
   aliases: ['Billu', 'BillGates'],
+  // Search aliases are independent of the original hero lettering above.
+  alternateNames: ['Aadarsha Parajuli', 'Adarsha Parajuli', 'आदर्श पराजुली', 'Billu'],
   role: 'Entrepreneur & Independent Financial Markets Analyst',
   email: 'parazulibillgates77@gmail.com',
   origin: 'Nepal',
   city: 'Bengaluru',
   country: 'India',
   description:
-    'Personal website of Aadarsha Upadhayaya, exploring entrepreneurship, financial markets, technology, and the journey from creativity to independent business.',
+    'Aadarsha Upadhayaya, also known as Aadarsha Parajuli or Billu, shares his research and writing on financial markets, entrepreneurship and technology.',
   nickname:
     'My father named me BillGates when I was a child. I later changed my name to Aadarsha, but Billu remained my nickname.',
   intro: 'I’m Aadarsha Upadhayaya. Most people call me Billu.',
@@ -56,8 +58,8 @@ export const socials = [
   {
     id: 'github',
     name: 'GitHub',
-    handle: '@AadarshaParazuli',
-    href: 'https://github.com/AadarshaParazuli',
+    handle: '@AadarshaParajuli',
+    href: 'https://github.com/AadarshaParajuli',
   },
   {
     id: 'tiktok',

@@ -1,4 +1,5 @@
 import { contactAssets, contactButton, contactDialog } from '../contact/views.mjs'
+import { site } from '../content/identity.mjs'
 import { esc, icon, mark, faviconLink, pad, slash } from '../components.mjs'
 const arrowBack =
   '<svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 12H2m9-9-9 9 9 9"/></svg>'
@@ -36,12 +37,13 @@ const portrait =
     )
     .join('') +
   '</g><path fill="var(--paper)" d="M5 12h2v1H5zM13 12h2v1h-2z"/></svg>'
-function page(path, title, mode, body) {
+function page(path, title, mode, route, body) {
   return `<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${esc(title)}</title>
+<link rel="canonical" href="${esc(site + route)}">
 <meta name="theme-color" content="#202419">
 ${faviconLink(path)}
 <link rel="preload" href="${path}assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
@@ -79,6 +81,7 @@ export function collection(list) {
     '../',
     'Billu Arcade — Games by Aadarsha Upadhayaya',
     'arcade',
+    'games/',
     `
  <header class="arc-bar">
   <a href="../index.html#home" aria-label="Billu home" data-page>${mark}</a>
@@ -105,6 +108,7 @@ export function player(game) {
     '../../',
     game.title + ' — Billu Arcade',
     'player',
+    'games/' + game.id + '/play.html',
     `
  <header class="game-bar">
   <a class="back" href="../index.html" aria-label="Back to arcade" data-page>${arrowBack}<span><b>Back to </b>arcade</span></a>

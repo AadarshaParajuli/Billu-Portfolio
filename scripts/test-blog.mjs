@@ -13,6 +13,7 @@ import { join } from 'node:path'
 import { buildBlog } from './blog.mjs'
 import { highlights } from '../src/blog/views.mjs'
 import { site, categories } from '../src/blog/articles.mjs'
+import { author } from '../src/content/identity.mjs'
 
 // The build fixture stays outside both the public articles folder and the deployment.
 const cwd = process.cwd()
@@ -90,6 +91,8 @@ ${'unit '.repeat(222)}
     const schema = JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)/)[1])
     assert.equal(schema['@type'], 'BlogPosting')
     assert.equal(schema.headline, post.title)
+    assert.deepEqual(schema.author, author)
+    assert(feed.includes('<guid isPermaLink="true">' + post.url + '</guid>'))
     assert.equal((page.match(/id="contact-panel"/g) || []).length, 1)
     assert(page.includes('data-contact') && page.includes('../../contact.js'))
     assert(!page.includes('mailto:'))

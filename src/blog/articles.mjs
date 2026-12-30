@@ -2,16 +2,8 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import MarkdownIt from 'markdown-it'
 import { parse } from 'yaml'
 import { calculator } from './calculator.mjs'
-
-// Production links must be stable even in a Vercel preview or a local build.
-const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
-const base = new URL(process.env.SITE_URL || (productionHost
-  ? 'https://' + productionHost
-  : 'https://aadarshaparazuli.github.io/Billu-Portfolio/'))
-if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash)
-  throw Error('SITE_URL must be an HTTPS site address without credentials, query or fragment')
-if (!base.pathname.endsWith('/')) base.pathname += '/'
-export const site = base.href
+import { site, cover } from '../content/identity.mjs'
+export { site, cover }
 export const categories = [
   'Financial markets',
   'Investing',
@@ -23,7 +15,6 @@ export const categories = [
   'Personal experiences',
 ]
 const allTopics = [...categories, 'Financial literacy', 'Trading & Risk Management']
-export const cover = 'assets/img/hero_01_professional-1254.webp'
 const markdown = new MarkdownIt({ html: false })
 markdown.renderer.rules.table_open = () =>
   '<div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable data table"><table>\n'

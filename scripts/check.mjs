@@ -8,6 +8,7 @@ import { readFileSync, existsSync } from 'node:fs'
 import assert from 'node:assert/strict'
 import { Script } from 'node:vm'
 import { person, socials, quotes } from '../src/content/profile.mjs'
+import { site, pagesSite } from '../src/content/identity.mjs'
 import { esc } from '../src/components.mjs'
 import { photographs, milestones } from '../src/content/journey.mjs'
 const read = (file) => readFileSync('dist/' + file, 'utf8')
@@ -106,12 +107,43 @@ assert(!html.includes('href="tel:'))
 assert(css.includes('prefers-reduced-motion'))
 new Script(read('shared.js'))
 assert(read('shared.js').includes('prefers-reduced-motion'))
-const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([^<]+)</)[1])
+const structured = (page) => JSON.parse(page.match(/<script type="application\/ld\+json">([^<]+)</)[1])
+const profile = structured(html)
+assert.equal(profile['@type'], 'ProfilePage')
+assert.equal(profile.url, site)
+const schema = profile.mainEntity
+assert.equal(schema['@type'], 'Person')
+assert.equal(schema['@id'], pagesSite + '#person')
+assert.equal(profile.isPartOf.url, site)
+assert.equal(profile.isPartOf.publisher['@id'], schema['@id'])
+assert.deepEqual(schema.alternateName, person.alternateNames)
 assert.equal(schema.name, person.name)
 assert.deepEqual(
   schema.sameAs,
   socials.filter((s) => s.href).map((s) => s.href),
 )
+const blog = structured(read('blog/index.html'))
+for (const entry of [blog, ...blog.blogPost, structured(read('rss/index.html')), structured(read('bookshelf/index.html'))]) {
+  assert.equal(entry.author['@id'], schema['@id'])
+  assert.equal(entry.author.name, schema.name)
+  assert.equal(entry.author.url, site)
+}
+const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
+assert.equal(new Set(locations).size, locations.length)
+const articleUrls = blog.blogPost.map((post) => post.url)
+for (const url of [site, ...articleUrls]) assert(locations.includes(url))
+for (const url of locations) {
+  assert(url.startsWith(site))
+  const page = read(url.slice(site.length) + 'index.html')
+  assert(page.includes('rel="canonical" href="' + url + '"'))
+  assert(!/name="(?:robots|googlebot)"[^>]+noindex/i.test(page))
+  if (articleUrls.includes(url)) {
+    const article = structured(page)
+    assert.deepEqual(article.author, blog.author)
+    const trail = article.mainEntityOfPage.breadcrumb.itemListElement
+    assert.deepEqual(trail.map((e) => e.item), [site, blog.url, url])
+  }
+}
 const shelf = read('games/index.html')
 new Script(read('arcade.js'))
 assert(!shelf.includes('<iframe') && !html.includes('<iframe'))

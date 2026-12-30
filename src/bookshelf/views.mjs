@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { esc, pad, icon, index, mark, faviconLink, slash } from '../components.mjs'
-import { site } from '../blog/articles.mjs'
+import { site, author, pageContext } from '../content/identity.mjs'
 import { person } from '../content/profile.mjs'
 import { contactAssets, contactProps, contactDialog } from '../contact/views.mjs'
 
@@ -113,10 +113,11 @@ export function shelfPage({ books, done, current, queue, percent } = library) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
+    ...pageContext(['My Bookshelf', url]),
     name: 'My Bookshelf',
     url,
     description,
-    author: { '@type': 'Person', name: person.name, url: site },
+    author,
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: books.length,

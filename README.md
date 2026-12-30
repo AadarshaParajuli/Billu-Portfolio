@@ -1,12 +1,14 @@
 # Aadarsha Upadhayaya · Billu / BillGates
 
-[Website](https://aadarshaparazuli.github.io/Billu-Portfolio/) · [Insights & Thoughts](https://aadarshaparazuli.github.io/Billu-Portfolio/blog/) · [BILLU ARCADE](https://aadarshaparazuli.github.io/Billu-Portfolio/games/)
+[Website](https://aadarshaparajuli.github.io/Billu-Portfolio/) · [Insights & Thoughts](https://aadarshaparajuli.github.io/Billu-Portfolio/blog/) · [BILLU ARCADE](https://aadarshaparajuli.github.io/Billu-Portfolio/games/)
 
 ## Deploy to Vercel
 
-In [New Project](https://vercel.com/new), import the existing GitHub repository `AadarshaParazuli/Billu-Portfolio`. Keep the project root at the repository root and the production branch on `main`. Use the Other preset and keep the repository settings in [vercel.json](vercel.json). The build runs `npm test`, which builds the static pages and checks them before publishing `dist`.
+In [New Project](https://vercel.com/new), import the existing GitHub repository `AadarshaParajuli/Billu-Portfolio`. Keep the project root at the repository root and the production branch on `main`. Use the Other preset and keep the repository settings in [vercel.json](vercel.json). The build runs `npm test`, which builds the static pages and checks them before publishing `dist`.
 
-The project reads [Vercel’s production domain](https://vercel.com/docs/environment-variables/system-environment-variables) at build time for canonical URLs, share links, RSS and the sitemap. Keep system environment variables enabled. To choose a specific canonical address, set `SITE_URL` to the full HTTPS base URL and redeploy. GitHub Pages keeps its project path when neither variable is set.
+GitHub Pages uses [the project URL](https://aadarshaparajuli.github.io/Billu-Portfolio/). Keep Vercel system variables enabled so its build uses [the existing custom domain](https://www.aadarshaupadhayaya.com.np/) at the root. Both builds share one author identifier. Set `SITE_URL` only to override the production address.
+
+For Google Search Console, use the full Pages address as a URL-prefix property. If verification is requested, put Google's original `google…html` verification file in the repository root and keep it there. After deployment, verify the property and submit [the project sitemap](https://aadarshaparajuli.github.io/Billu-Portfolio/sitemap.xml).
 
 After import, check the homepage, a refreshed article URL, `/feed.xml`, `/bookshelf/` and `/games/`. If the form provider restricts domains, allow the new hostname there.
 
@@ -64,7 +66,7 @@ The free **BILLU Portfolio Contact** form is configured for `parazulibillgates77
 
 To change the form or recipient later, follow these steps.
 
-1. Sign in to the [Web3Forms dashboard](https://app.web3forms.com/dashboard) using the receiving email address. Open **BILLU Portfolio Contact** or create a free form for the new recipient. Verify the address and use `https://aadarshaparazuli.github.io/Billu-Portfolio/` for the website URL.
+1. Sign in to the [Web3Forms dashboard](https://app.web3forms.com/dashboard) using the receiving email address. Open **BILLU Portfolio Contact** or create a free form for the new recipient. Verify the address and use `https://aadarshaparajuli.github.io/Billu-Portfolio/` for the website URL.
 2. Open the form’s setup page and copy the **Form Access Key**. This [public form ID](https://docs.web3forms.com/getting-started/faq) is visible in static HTML. Never put a password, one-time code, dashboard token or private API key here.
 3. Edit the single `accessKey` constant in [src/contact/views.mjs](src/contact/views.mjs). For a new address, also edit `person.email` in [src/content/profile.mjs](src/content/profile.mjs). The form ID determines delivery. The profile address controls the visible text and copy button.
 4. Commit to `main` and check **Publish portfolio** under GitHub Actions. For local builds, use `npm test` and then `npm run preview`. Submitting from a local preview also sends real mail.

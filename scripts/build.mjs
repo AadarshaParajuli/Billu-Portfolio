@@ -1,13 +1,13 @@
 import { bookshelfHome, bookDialog, shelfPage } from '../src/bookshelf/views.mjs'
 import { contactAssets, contactDialog } from '../src/contact/views.mjs'
 import { buildBlog } from './blog.mjs'
-import { site, cover } from '../src/blog/articles.mjs'
+import { site, cover, profilePage } from '../src/content/identity.mjs'
 import { highlights, discovery, feedPanel } from '../src/blog/views.mjs'
 import { buildArcade } from './arcade.mjs'
 import { createHash } from 'node:crypto'
 import { posix } from 'node:path'
 import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync } from 'node:fs'
-import { person, socials } from '../src/content/profile.mjs'
+import { person } from '../src/content/profile.mjs'
 import { games } from '../src/content/games.mjs'
 import { esc } from '../src/components.mjs'
 import { favicon, faviconLink } from '../src/brand.mjs'
@@ -18,6 +18,12 @@ import { closing } from '../src/sections/closing.mjs'
 import { expandBreakpoints } from '../src/breakpoints.mjs'
 
 mkdirSync('dist', { recursive: true })
+// Keep Google's site-ownership file at the deployed project root if provided.
+for (const file of readdirSync('.').filter((name) => /^google[a-z0-9]+\.html$/i.test(name))) {
+  if (readFileSync(file, 'utf8').trim() !== 'google-site-verification: ' + file)
+    throw Error('Check the Google verification file ' + file)
+  cpSync(file, 'dist/' + file)
+}
 cpSync('assets', 'dist/assets', { recursive: true })
 writeFileSync('dist/assets/favicon.svg', favicon)
 cpSync('src/shared.js', 'dist/shared.js')
@@ -42,17 +48,6 @@ writeFileSync('dist/bookshelf/index.html', shelfPage())
 const posts = buildBlog()
 const title = esc(person.name + ' — ' + person.role)
 const description = esc(person.description)
-const structured = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: person.name,
-  url: site,
-  image: site + cover,
-  alternateName: person.aliases,
-  jobTitle: person.role,
-  homeLocation: { '@type': 'Place', name: person.city + ', ' + person.country },
-  sameAs: socials.filter((s) => s.href).map((s) => s.href),
-}
 writeFileSync(
   'dist/index.html',
   `<!doctype html>
@@ -62,6 +57,7 @@ writeFileSync(
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${description}">
+<meta name="author" content="${esc(person.name)}">
 <meta name="theme-color" content="#f2f1e7">
 <link rel="canonical" href="${site}">
 ${discovery('./')}
@@ -79,7 +75,7 @@ ${faviconLink('./')}
 ${heroSrc.map((src) => `<link rel="preload" as="image" fetchpriority="high" ${src.replace('src=', 'href=').replace('srcset=', 'imagesrcset=').replace('sizes=', 'imagesizes=')}>`).join('\n')}
 <link rel="stylesheet" href="./site.css">
 ${contactAssets('./')}
-<script type="application/ld+json">${JSON.stringify(structured).replaceAll('<', '\\u003c')}</script>
+<script type="application/ld+json">${JSON.stringify(profilePage).replaceAll('<', '\\u003c')}</script>
 <script>
   document.documentElement.classList.add('js')
   try {

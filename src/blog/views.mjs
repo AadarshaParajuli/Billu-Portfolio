@@ -1,7 +1,8 @@
 import { contactAssets, contactButton, contactDialog } from '../contact/views.mjs'
 import { esc, icon, index, framedMark, faviconLink, slash } from '../components.mjs'
 import { person } from '../content/profile.mjs'
-import { categories, cover, site } from './articles.mjs'
+import { categories } from './articles.mjs'
+import { author, cover, pageContext, site } from '../content/identity.mjs'
 
 const name = 'Insights & Thoughts'
 const archive = site + 'blog/'
@@ -145,13 +146,17 @@ ${contactDialog(post?.title)}
 </body></html>`
 }
 
-const author = { '@type': 'Person', name: person.name, url: site }
 const info = (p) => ({
   '@type': 'BlogPosting',
   headline: p.title,
   description: p.description,
   url: p.url,
-  mainEntityOfPage: p.url,
+  mainEntityOfPage: {
+    '@type': 'WebPage',
+    '@id': p.url,
+    url: p.url,
+    ...pageContext([name, archive], [p.title, p.url]),
+  },
   author,
   datePublished: p.date,
   articleSection: p.topics,
@@ -179,7 +184,11 @@ export function listing(posts) {
         ? previews(posts, '../', 'list')
         : `<div class="empty-journal">${leaves()}<p>No articles published yet.</p></div>`
     }`,
-    { '@type': 'Blog', name, url: archive, author, blogPost: posts.map(info) },
+    {
+      '@type': 'Blog', name, url: archive, author,
+      mainEntityOfPage: { '@type': 'WebPage', '@id': archive, ...pageContext([name, archive]) },
+      blogPost: posts.map(info),
+    },
   )
 }
 
@@ -228,6 +237,7 @@ export function rssPreview(posts) {
     </section>`,
     {
       '@type': 'CollectionPage',
+      ...pageContext([name, archive], ['RSS Feed', previewUrl]),
       name: name + ' — RSS Feed',
       url: previewUrl,
       author,
@@ -265,6 +275,6 @@ ${posts
 export function sitemap(posts) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[site, archive, site + 'bookshelf/', ...posts.map((p) => p.url)].map((url) => `<url><loc>${url}</loc></url>`).join('\n')}
+${[site, archive, previewUrl, site + 'bookshelf/', site + 'games/', ...posts.map((p) => p.url)].map((url) => `<url><loc>${url}</loc></url>`).join('\n')}
 </urlset>`
 }

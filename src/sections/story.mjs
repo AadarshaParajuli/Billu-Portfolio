@@ -7,7 +7,7 @@ const about = `<section class="about spread" id="about" aria-labelledby="intro-l
   ${index(1, 'About me')}
   <h2 id="intro-line" data-in>${esc(person.intro).replace('Billu.', '<em>Billu.</em>')}</h2>
   <div class="bio">
-    <aside data-in><h3 class="eyebrow">The name</h3>${esc(person.nickname)}</aside>
+    <aside data-in><h3 class="eyebrow">The name</h3>${esc(person.nickname)} Also known as ${esc(person.alternateNames[0])}.</aside>
     <div>${person.biography.map(para).join('')}</div>
   </div>
 </section>`
