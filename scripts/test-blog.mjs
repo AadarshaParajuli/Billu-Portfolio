@@ -135,6 +135,8 @@ ${'unit '.repeat(222)}
   buildBlog()
   assert(!existsSync('dist/blog/case-4/index.html'))
   assert(!read('sitemap.xml').includes('case-4'))
+  assert(!read('sitemap.txt').includes('case-4'))
+  assert(read('sitemap.txt').includes(site + 'blog/case-1/\n'))
   assert(!read('rss/index.html').includes('case-4'))
   write('case-1', sample(1).replace('2025-04-01', '2025-02-30'))
   assert.throws(buildBlog, /valid YYYY/)

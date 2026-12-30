@@ -9,7 +9,7 @@ import {
   readdirSync,
 } from 'node:fs'
 import { readArticles, site } from '../src/blog/articles.mjs'
-import { articlePage, listing, rssFeed, rssPreview, sitemap } from '../src/blog/views.mjs'
+import { articlePage, listing, rssFeed, rssPreview, sitemapUrls, sitemapXml } from '../src/blog/views.mjs'
 
 export function buildBlog() {
   const posts = readArticles()
@@ -47,7 +47,9 @@ export function buildBlog() {
   cpSync('src/blog/preview.css', 'dist/rss/preview.css')
   writeFileSync('dist/rss/index.html', rssPreview(posts))
   writeFileSync('dist/feed.xml', rssFeed(posts))
-  writeFileSync('dist/sitemap.xml', sitemap(posts))
+  const urls = sitemapUrls(posts)
+  writeFileSync('dist/sitemap.xml', sitemapXml(urls))
+  writeFileSync('dist/sitemap.txt', urls.join('\n') + '\n')
   writeFileSync('dist/robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + site + 'sitemap.xml\n')
   writeFileSync('dist/.nojekyll', '')
   return posts

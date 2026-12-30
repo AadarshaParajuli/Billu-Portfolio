@@ -53,7 +53,7 @@ Only articles with that block load the calculator. The fields are processed loca
 - The homepage shows the three latest articles. Reading time uses 220 words per minute. Related articles prioritize the same category, then recent posts.
 - Use `##` and `###` for subheadings. The title already provides the first heading. Standard Markdown links, lists, quotes, code, emphasis and tables work. Raw HTML is displayed as text. For an inline image, use `![Image description](../../assets/articles/image.webp)`.
 - Copy link, email and the system share sheet where available use the canonical address. [RSS](https://aadarshaparajuli.github.io/Billu-Portfolio/feed.xml) and the [sitemap](https://aadarshaparajuli.github.io/Billu-Portfolio/sitemap.xml) update at build time.
-- All articles inherit the author identity in `src/content/identity.mjs`. Maintain names and official profiles in `src/content/profile.mjs`. GitHub Pages serves the project under `/Billu-Portfolio/`. Crawlers check robots.txt at the host root, so submit the project sitemap directly in Search Console.
+- All articles inherit the author identity in `src/content/identity.mjs`. Maintain names and official profiles in `src/content/profile.mjs`. GitHub Pages serves the project under `/Billu-Portfolio/`. Crawlers check robots.txt at the host root. The build generates `sitemap.xml` and [a text sitemap](https://aadarshaparajuli.github.io/Billu-Portfolio/sitemap.txt) from the same published URLs. Search Console can read either format.
 
 ## Optional local preview
 

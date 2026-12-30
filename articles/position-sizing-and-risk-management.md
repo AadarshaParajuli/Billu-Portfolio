@@ -262,4 +262,4 @@ For me, risk management comes before making money.
 
 [Options Industry Council: Options Basics](https://www.optionseducation.org/optionsoverview/options-basics)
 
-[Investor.gov: Margin and Leverage Risks](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/leveraged-investing-strategies-know-risks-using-these-advanced-investment-tools)
+[Investor.gov: Margin and Leverage Risks](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/leveraged-investing-strategies-know-risks-using-these-advanced-investment-tools)

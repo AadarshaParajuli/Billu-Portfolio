@@ -130,6 +130,7 @@ for (const entry of [blog, ...blog.blogPost, structured(read('rss/index.html')),
 }
 const locations = [...read('sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1])
 assert.equal(new Set(locations).size, locations.length)
+assert.equal(read('sitemap.txt'), locations.join('\n') + '\n')
 const articleUrls = blog.blogPost.map((post) => post.url)
 for (const url of [site, ...articleUrls]) assert(locations.includes(url))
 for (const url of locations) {
