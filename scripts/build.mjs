@@ -1,7 +1,7 @@
 import { bookshelfHome, bookDialog, shelfPage } from '../src/bookshelf/views.mjs'
 import { contactAssets, contactDialog } from '../src/contact/views.mjs'
 import { buildBlog } from './blog.mjs'
-import { site, cover, profilePage } from '../src/content/identity.mjs'
+import { site, pagesSite, cover, profilePage } from '../src/content/identity.mjs'
 import { highlights, discovery, feedPanel } from '../src/blog/views.mjs'
 import { buildArcade } from './arcade.mjs'
 import { createHash } from 'node:crypto'
@@ -18,11 +18,13 @@ import { closing } from '../src/sections/closing.mjs'
 import { expandBreakpoints } from '../src/breakpoints.mjs'
 
 mkdirSync('dist', { recursive: true })
-// Keep Google's site-ownership file at the deployed project root if provided.
-for (const file of readdirSync('.').filter((name) => /^google[a-z0-9]+\.html$/i.test(name))) {
-  if (readFileSync(file, 'utf8').trim() !== 'google-site-verification: ' + file)
-    throw Error('Check the Google verification file ' + file)
-  cpSync(file, 'dist/' + file)
+// The verification file belongs to the GitHub Pages URL-prefix property only.
+if (site === pagesSite) {
+  for (const file of readdirSync('.').filter((name) => /^google[a-z0-9]+\.html$/i.test(name))) {
+    if (readFileSync(file, 'utf8').trim() !== 'google-site-verification: ' + file)
+      throw Error('Check the Google verification file ' + file)
+    cpSync(file, 'dist/' + file)
+  }
 }
 cpSync('assets', 'dist/assets', { recursive: true })
 writeFileSync('dist/assets/favicon.svg', favicon)
