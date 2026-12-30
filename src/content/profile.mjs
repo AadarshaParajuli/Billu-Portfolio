@@ -3,7 +3,14 @@ export const person = {
   name: 'Aadarsha Upadhayaya',
   aliases: ['Billu', 'BillGates'],
   // Search aliases are independent of the original hero lettering above.
-  alternateNames: ['Aadarsha Parajuli', 'Adarsha Parajuli', 'आदर्श पराजुली', 'Billu'],
+  alternateNames: [
+    'Aadarsha Parajuli',
+    'Adarsha Parajuli',
+    'आदर्श पराजुली',
+    'Billu',
+    'Adarsh Upadhyay',
+    'Aadarsha Upadhyay',
+  ],
   role: 'Entrepreneur & Independent Financial Markets Analyst',
   email: 'parazulibillgates77@gmail.com',
   origin: 'Nepal',
