@@ -86,4 +86,19 @@ const gallery = `<section class="frames" id="frames" aria-labelledby="frames-tit
   </div>
 </section>`
 
-export const story = about + workingOn + career + gallery
+function reflection(id, text, emphasis, credit) {
+  const line = esc(`“${text}”`).replace(esc(emphasis), '<em>$&</em>')
+  return `<figure class="spread philosophy" id="${id}">
+    <blockquote>${line}</blockquote>
+    ${credit ? `<figcaption>${esc(credit)}</figcaption>` : ''}
+  </figure>`
+}
+
+const persistence = reflection('persistence', quotes.persistence, 'persistence.”')
+export const readingQuote = reflection(
+  'learning',
+  quotes.learning,
+  'your mind',
+  'Inspired by Robert T. Kiyosaki.',
+)
+export const story = about + workingOn + career + persistence + gallery

@@ -12,7 +12,7 @@ import { games } from '../src/content/games.mjs'
 import { esc } from '../src/components.mjs'
 import { favicon, faviconLink } from '../src/brand.mjs'
 import { heroSrc, header, home } from '../src/sections/home.mjs'
-import { story } from '../src/sections/story.mjs'
+import { story, readingQuote } from '../src/sections/story.mjs'
 import { focus } from '../src/sections/focus.mjs'
 import { closing } from '../src/sections/closing.mjs'
 import { expandBreakpoints } from '../src/breakpoints.mjs'
@@ -98,6 +98,7 @@ ${home}
 ${story}
 ${focus}
 ${highlights(posts)}
+${readingQuote}
 ${bookshelfHome()}
 </main>
 ${closing}

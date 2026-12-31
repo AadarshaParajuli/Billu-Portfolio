@@ -108,16 +108,29 @@
 .philosophy em {
   color: var(--moss);
 }
+figure.philosophy {
+  min-height: 0;
+  gap: var(--item-gap);
+  /* Keep the opening line clear of the header when following a quote link. */
+  scroll-margin-block-start: clamp(var(--s64), 50svh - 11rem, 32svh);
+}
+figure.philosophy em {
+  white-space: nowrap;
+}
+.philosophy figcaption {
+  text-align: center;
+  color: var(--moss);
+}
 /* Ease the shared position so even a wheel step travels through the words in order. */
 @property --quote-position {
   syntax: '<number>';
   inherits: true;
   initial-value: 0;
 }
-.moving .philosophy blockquote {
+.moving .philosophy {
   transition: --quote-position 0.26s cubic-bezier(0.22, 0.65, 0.29, 1);
 }
-.moving .philosophy .word {
+.moving .philosophy :is(.word, figcaption) {
   --lift: 0.27em;
   --t: clamp(0, var(--quote-position, 0) - var(--cue), 1);
   --ink-level: calc(var(--t) * var(--t) * (3 - 2 * var(--t)));

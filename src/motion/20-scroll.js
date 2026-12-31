@@ -8,7 +8,7 @@ function mountStory() {
     number = one('.step-count span')
   const frames = one('.frames'),
     atmosphere = one('.atmosphere')
-  const phrase = one('.philosophy blockquote')
+  const phrases = all('.philosophy blockquote')
   const about = one('.about')
   const stages = all('.about,.priorities,.journey,.business,.markets,.philosophy,.now,.insights,.bookshelf,.socials,.contact')
   const mobile = matchMedia('(--bp-mobile)')
@@ -16,7 +16,7 @@ function mountStory() {
   let frame = 0
   const visible = new Set()
   const animated = new Set()
-  const watched = [timeline, frames, phrase, ...stages, ...all('[data-shift],[data-turn]')]
+  const watched = [timeline, frames, ...phrases, ...stages, ...all('[data-shift],[data-turn]')]
 
   function splitText(node) {
     // Preserve the quote verbatim, including the inline italic phrase.
@@ -39,22 +39,27 @@ function mountStory() {
     if (title.matches('h2')) title.setAttribute('aria-label', labels[i])
     splitText(title)
   })
-  // Stagger words on a shared scroll timeline. Allow extra time for the key ideas.
-  const words = all('.word', phrase)
-  const overlap = 5
-  let duration = 0
-  words.forEach((word, i) => {
-    word.style.setProperty('--cue', duration / overlap)
-    if (i < words.length - 1)
-      duration += word.closest('em') || /emotion/i.test(word.textContent) ? 1.55 : 1
-  })
-  function revealPhrase(height, rect) {
+  // Each quote has its own timeline. The optional credit enters as the last cue.
+  const durations = new Map()
+  for (const phrase of phrases) {
+    const words = all('blockquote .word, figcaption', phrase.parentElement)
+    const overlap = 5
+    let duration = 0
+    words.forEach((word, i) => {
+      word.style.setProperty('--cue', duration / overlap)
+      if (i < words.length - 1)
+        duration += word.closest('em') || /emotion/i.test(word.textContent) ? 1.55 : 1
+    })
+    durations.set(phrase, 1 + duration / overlap)
+  }
+  function revealPhrase(phrase, height, rect) {
     const begin = height * 0.95
     const finish = Math.max(height * 0.16, height * 0.59 - rect.height / 2)
     const progress = clamp((begin - rect.top) / (begin - finish))
-    const position = (progress * (1 + duration / overlap)).toFixed(5)
-    if (phrase.style.getPropertyValue('--quote-position') !== position)
-      phrase.style.setProperty('--quote-position', position)
+    const position = (progress * durations.get(phrase)).toFixed(5)
+    const style = phrase.parentElement.style
+    if (style.getPropertyValue('--quote-position') !== position)
+      style.setProperty('--quote-position', position)
   }
 
   function play(el, keyframes, options) {
@@ -233,8 +238,8 @@ function mountStory() {
         if (element === about) hero.style.setProperty('--pass', amount.toFixed(3))
       } else if (element === frames)
         atmosphere.style.setProperty('--shift', clamp((height * 0.4 - rect.top) / rect.height))
-      else if (element === phrase) {
-        revealPhrase(height, rect)
+      else if (durations.has(element)) {
+        revealPhrase(element, height, rect)
       } else if (element.hasAttribute('data-turn')) {
         element.style.setProperty('--angle', ((view - 0.5) * 48).toFixed(2) + 'deg')
       } else if (element.hasAttribute('data-shift')) {
@@ -265,7 +270,7 @@ function mountStory() {
     for (const el of watched) {
       for (const name of ['--dy', '--angle', '--zoom']) el.style.removeProperty(name)
     }
-    phrase.style.removeProperty('--quote-position')
+    for (const phrase of phrases) phrase.parentElement.style.removeProperty('--quote-position')
     atmosphere.style.removeProperty('--shift')
     hero.style.removeProperty('--pass')
     for (const stage of stages) stage.style.removeProperty('--roll')

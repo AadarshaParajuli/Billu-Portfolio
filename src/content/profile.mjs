@@ -31,9 +31,11 @@ export const person = {
 }
 
 export const quotes = {
+  persistence: 'A river cuts through rock, not because of its power, but because of its persistence.',
   gallery: 'We see the old through a different lens.',
   investing: "If you know what you are doing, investing is not risky. It's just common sense.",
   philosophy: 'Learn to use your emotion to think, not to think with your emotion.',
+  learning: 'Be careful what you learn, because your mind is so powerful that you become what you put in your head.',
 }
 
 // Leave href blank to disable a profile without losing its place.
