@@ -13,7 +13,7 @@ import { join } from 'node:path'
 import { buildBlog } from './blog.mjs'
 import { highlights } from '../src/blog/views.mjs'
 import { site, categories } from '../src/blog/articles.mjs'
-import { author } from '../src/content/identity.mjs'
+import { author, deploymentSite } from '../src/content/identity.mjs'
 
 // The build fixture stays outside both the public articles folder and the deployment.
 const cwd = process.cwd()
@@ -38,7 +38,7 @@ try {
   assert(highlights([]).includes('href="./blog/index.html"'))
   assert.equal((read('blog/index.html').match(/id="feed-panel"/g) || []).length, 1)
   assert(read('blog/index.html').includes('SUBSCRIBE TO INSIGHTS'))
-  assert(read('blog/index.html').includes(site + 'feed.xml'))
+  assert(read('blog/index.html').includes(deploymentSite + 'feed.xml'))
   assert(!read('feed.xml').includes('<item>'))
   assert(read('rss/index.html').includes('No articles published yet.'))
   assert(existsSync('dist/rss/preview.css'))
@@ -74,7 +74,7 @@ ${'unit '.repeat(222)}
   assert(![listing, feed, map, rssPage].some((file) => file.includes('case-5')))
   assert(rssPage.includes('rel="canonical" href="' + site + 'rss/"'))
   assert(rssPage.includes('href="../blog/index.html"') && rssPage.includes('Back to Blog'))
-  assert(rssPage.includes('data-feed-copy') && rssPage.includes('value="' + site + 'feed.xml"'))
+  assert(rssPage.includes('data-feed-copy') && rssPage.includes('value="' + deploymentSite + 'feed.xml"'))
   assert(rssPage.includes('type="application/rss+xml"') && !rssPage.includes('id="feed-panel"'))
   assert.deepEqual(
     Array.from(rssPage.matchAll(/href="\.\.\/blog\/([^/]+)\/index\.html"/g), (link) => link[1]),
@@ -92,7 +92,8 @@ ${'unit '.repeat(222)}
     assert.equal(schema['@type'], 'BlogPosting')
     assert.equal(schema.headline, post.title)
     assert.deepEqual(schema.author, author)
-    assert(feed.includes('<guid isPermaLink="true">' + post.url + '</guid>'))
+    const feedUrl = deploymentSite + 'blog/' + post.slug + '/'
+    assert(feed.includes('<guid isPermaLink="true">' + feedUrl + '</guid>'))
     assert.equal((page.match(/id="contact-panel"/g) || []).length, 1)
     assert(page.includes('data-contact') && page.includes('../../contact.js'))
     assert(!page.includes('mailto:'))
@@ -103,7 +104,7 @@ ${'unit '.repeat(222)}
     assert(page.includes('property="og:url" content="' + post.url + '"'))
     assert(page.includes('<strong>test</strong>'))
     assert(page.includes('2 min read'))
-    assert(feed.includes(post.url) && map.includes(post.url))
+    assert(feed.includes('<link>' + feedUrl + '</link>') && map.includes(post.url))
   }
   const related = read('blog/case-4/index.html').split('class="related"')[1]
   assert(related.indexOf('case-1') < related.indexOf('case-3'))

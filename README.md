@@ -6,7 +6,7 @@
 
 In [New Project](https://vercel.com/new), import the existing GitHub repository `AadarshaParajuli/Billu-Portfolio`. Keep the project root at the repository root and the production branch on `main`. Use the Other preset and keep the repository settings in [vercel.json](vercel.json). The build runs `npm test`, which builds the static pages and checks them before publishing `dist`.
 
-GitHub Pages uses [the project URL](https://aadarshaparajuli.github.io/Billu-Portfolio/). Keep Vercel system variables enabled so its build uses [the existing custom domain](https://www.aadarshaupadhayaya.com.np/) at the root. Both builds share one author identifier. Set `SITE_URL` only to override the production address.
+Both deployments use [the GitHub Pages project URL](https://aadarshaparajuli.github.io/Billu-Portfolio/) for canonical links, structured data and sitemaps. Leave `SITE_URL` unset unless deliberately moving the canonical site. Keep Vercel system variables enabled so `VERCEL_PROJECT_PRODUCTION_URL` preserves the [custom domain's RSS feed](https://www.aadarshaupadhayaya.com.np/feed.xml) and its existing item IDs. Both domains serve the same site with relative navigation.
 
 For Google Search Console, use the full Pages address as a URL-prefix property. If verification is requested, put Google's original `google…html` verification file in the repository root and keep it there. After deployment, verify the property and submit [the project sitemap](https://aadarshaparajuli.github.io/Billu-Portfolio/sitemap.xml).
 

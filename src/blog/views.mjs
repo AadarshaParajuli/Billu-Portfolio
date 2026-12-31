@@ -2,7 +2,7 @@ import { contactAssets, contactButton, contactDialog } from '../contact/views.mj
 import { esc, icon, index, framedMark, faviconLink, slash } from '../components.mjs'
 import { person } from '../content/profile.mjs'
 import { categories } from './articles.mjs'
-import { author, cover, pageContext, site } from '../content/identity.mjs'
+import { author, cover, pageContext, site, deploymentSite } from '../content/identity.mjs'
 
 const name = 'Insights & Thoughts'
 const archive = site + 'blog/'
@@ -33,7 +33,7 @@ export const feedPanel = (
     <div class="feed-body">
       <p id="feed-help">RSS delivers new articles to your feed reader. Copy this link, then paste it into “Add feed” in your reader.</p>
       <label class="feed-address"><span class="eyebrow">RSS link</span>
-        <input type="url" readonly spellcheck="false" value="${site}feed.xml">
+        <input type="url" readonly spellcheck="false" value="${deploymentSite}feed.xml">
       </label>
       <div class="feed-actions">
         ${copyButton}
@@ -227,7 +227,7 @@ export function rssPreview(posts) {
         <p>RSS brings new articles straight to your feed reader. Copy the link below and paste it into your reader’s “Add feed” field to subscribe.</p>
         <div class="feed-actions">${copyButton}<span class="feed-status" role="status" aria-live="polite"></span></div>
         <label class="feed-address"><span class="eyebrow">RSS link</span>
-          <input type="url" spellcheck="false" readonly value="${site}feed.xml">
+          <input type="url" spellcheck="false" readonly value="${deploymentSite}feed.xml">
         </label>
       </div>
     </div>
@@ -258,16 +258,15 @@ export function rssPreview(posts) {
 export function rssFeed(posts) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
-<title>${feedTitle}</title><link>${archive}</link><description>Latest articles by ${esc(person.name)}</description>
-<language>en</language><atom:link href="${site}feed.xml" rel="self" type="application/rss+xml"/>
+<title>${feedTitle}</title><link>${deploymentSite}blog/</link><description>Latest articles by ${esc(person.name)}</description>
+<language>en</language><atom:link href="${deploymentSite}feed.xml" rel="self" type="application/rss+xml"/>
 ${posts
-  .map(
-    (
-      p,
-    ) => `<item><title>${esc(p.title)}</title><link>${p.url}</link><guid isPermaLink="true">${p.url}</guid>
+  .map((p) => {
+    const permalink = deploymentSite + 'blog/' + p.slug + '/'
+    return `<item><title>${esc(p.title)}</title><link>${permalink}</link><guid isPermaLink="true">${permalink}</guid>
 <pubDate>${new Date(p.date).toUTCString()}</pubDate>${p.topics.map((t) => `<category>${esc(t)}</category>`).join('')}
-<description>${esc(p.description)}</description></item>`,
-  )
+<description>${esc(p.description)}</description></item>`
+  })
   .join('\n')}
 </channel></rss>`
 }

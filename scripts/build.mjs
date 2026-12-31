@@ -1,12 +1,12 @@
 import { bookshelfHome, bookDialog, shelfPage } from '../src/bookshelf/views.mjs'
 import { contactAssets, contactDialog } from '../src/contact/views.mjs'
 import { buildBlog } from './blog.mjs'
-import { site, pagesSite, cover, profilePage } from '../src/content/identity.mjs'
+import { site, deploymentSite, pagesSite, cover, profilePage } from '../src/content/identity.mjs'
 import { highlights, discovery, feedPanel } from '../src/blog/views.mjs'
 import { buildArcade } from './arcade.mjs'
 import { createHash } from 'node:crypto'
 import { posix } from 'node:path'
-import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, cpSync, mkdirSync, readdirSync, rmSync } from 'node:fs'
 import { person } from '../src/content/profile.mjs'
 import { games } from '../src/content/games.mjs'
 import { esc } from '../src/components.mjs'
@@ -19,11 +19,14 @@ import { expandBreakpoints } from '../src/breakpoints.mjs'
 
 mkdirSync('dist', { recursive: true })
 // The verification file belongs to the GitHub Pages URL-prefix property only.
-if (site === pagesSite) {
-  for (const file of readdirSync('.').filter((name) => /^google[a-z0-9]+\.html$/i.test(name))) {
+for (const file of readdirSync('.').filter((name) => /^google[a-z0-9]+\.html$/i.test(name))) {
+  if (deploymentSite === pagesSite && !process.env.VERCEL) {
     if (readFileSync(file, 'utf8').trim() !== 'google-site-verification: ' + file)
       throw Error('Check the Google verification file ' + file)
     cpSync(file, 'dist/' + file)
+  } else {
+    // A reused build directory might still contain a previous Pages build.
+    rmSync('dist/' + file, { force: true })
   }
 }
 cpSync('assets', 'dist/assets', { recursive: true })

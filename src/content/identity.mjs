@@ -1,13 +1,19 @@
 import { person, socials } from './profile.mjs'
 
-// Pages runs under the project path. Vercel continues to serve the custom domain at its root.
+// Search metadata and sitemaps share one canonical base across deployments.
 export const pagesSite = 'https://aadarshaparajuli.github.io/Billu-Portfolio/'
+function siteBase(address) {
+  const base = new URL(address)
+  if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash)
+    throw Error('SITE_URL must be an HTTPS site address without credentials, query or fragment')
+  if (!base.pathname.endsWith('/')) base.pathname += '/'
+  return base.href
+}
+export const site = siteBase(process.env.SITE_URL || pagesSite)
+
+// Existing RSS subscribers keep their feed address and item IDs on each host.
 const productionHost = process.env.VERCEL_PROJECT_PRODUCTION_URL
-const base = new URL(process.env.SITE_URL || (productionHost ? 'https://' + productionHost : pagesSite))
-if (base.protocol !== 'https:' || base.username || base.password || base.search || base.hash)
-  throw Error('SITE_URL must be an HTTPS site address without credentials, query or fragment')
-if (!base.pathname.endsWith('/')) base.pathname += '/'
-export const site = base.href
+export const deploymentSite = productionHost ? siteBase('https://' + productionHost) : site
 
 export const cover = 'assets/img/hero_01_professional-1254.webp'
 export const author = {
